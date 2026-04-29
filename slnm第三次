@@ -1,0 +1,16 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+import time
+
+# 打开浏览器
+driver = webdriver.Chrome()
+
+# 打开百度
+driver.get("https://www.baidu.com")
+
+# 停留 10 秒！不会消失！
+time.sleep(10)
+
+# 关闭
+driver.quit()
+

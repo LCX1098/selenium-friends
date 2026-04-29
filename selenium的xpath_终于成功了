@@ -1,0 +1,24 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC #前面四行是准备工作，必须导入
+driver = webdriver.Chrome()
+driver.get("https://www.baidu.com")
+wait=WebDriverWait(driver,15)
+input_box=wait.until(
+    EC.visibility_of_element_located(
+        (By.XPATH,'//*[@id="chat-textarea"]')
+    )
+)
+input_box.send_keys("python爬虫")
+submit_btn=wait.until(EC.element_to_be_clickable((By.XPATH,
+                                                 '//*[@id="chat-submit-button"]')))
+submit_btn.click()
+
+input("搜索成功！按回车关闭浏览器")
+driver.quit()
+
+
+
+#EC.presence_of_element_located( (By.ID, "xxx") ) #等待元素出现的条件
+#EC.element_to_be_clickable( (By.XPATH, "xxx") ) #等待元素可点击的条件

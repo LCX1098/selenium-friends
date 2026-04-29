@@ -1,0 +1,8 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC #前面四行是准备工作，必须导入
+
+
+EC.presence_of_element_located( (By.ID, "xxx") ) #等待元素出现的条件
+EC.element_to_be_clickable( (By.XPATH, "xxx") ) #等待元素可点击的条件

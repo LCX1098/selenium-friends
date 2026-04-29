@@ -1,0 +1,13 @@
+from selenium import webdriver
+
+options = webdriver.ChromeOptions()
+options.add_argument("--disable-blink-features=AutomationControlled")
+
+# 选一个代理填这里
+proxy = "8.220.136.174:8084"
+options.add_argument(f"--proxy-server=http://{proxy}")
+
+driver = webdriver.Chrome(options=options)
+driver.get("https://httpbin.org/ip")  # 看是否换成代理IP
+input("按回车退出")
+driver.quit()

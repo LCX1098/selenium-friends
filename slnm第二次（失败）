@@ -1,0 +1,12 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+driver = webdriver.Chrome()
+driver.get('https://www.baidu.com')
+input_box=driver.find_element(By.ID,"kw")
+input_box.send_keys("selenium教程")
+search_btn = driver.find_element(By.ID, "su")
+search_btn.click()
+input("回车关闭" )
+driver.quit()
+#用selenium 打开了百度，回车关闭,直接闪退了
+

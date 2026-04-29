@@ -1,0 +1,7 @@
+from selenium import webdriver
+driver = webdriver.Chrome()
+driver.get('https://www.baidu.com')
+input("按回车关闭")
+driver.quit()
+#用selenium 打开了百度，回车关闭
+

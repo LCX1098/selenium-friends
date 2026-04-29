@@ -1,0 +1,51 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC #前面四行是准备工作，必须导入
+
+import time
+import random
+
+options = webdriver.ChromeOptions()
+
+# 反爬核心
+options.add_argument("--disable-blink-features=AutomationControlled")
+options.add_experimental_option("excludeSwitches", ["enable-automation"])
+options.add_experimental_option("useAutomationExtension", False)
+
+# UA伪装
+options.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36")
+
+# 关闭密码提示
+options.add_experimental_option("prefs", {
+    "credentials_enable_service": False,
+    "profile.password_manager_enabled": False
+})
+
+options.add_argument("--start-maximized")  # 最大化窗口
+
+driver = webdriver.Chrome(options=options)
+
+# 最终隐藏 webdriver
+driver.execute_script("Object.defineProperty(navigator, 'webdriver', {get:()=>undefined})")
+
+# 测试打开网站
+driver.get("https://www.baidu.com")####################网站地址
+time.sleep(2)
+
+
+
+
+
+# 后面均为我为了测试写的打开百度搜索“123”的代码
+
+#wait=WebDriverWait(driver,10)
+#input_box=wait.until(
+#    EC.presence_of_element_located( (By.XPATH,'//*[@id="chat-textarea"]'))
+#)
+#input_box.send_keys("123")
+#submit_box=wait.until(EC.element_to_be_clickable((By.XPATH, '//*[@id="chat-submit-button"]') ) )#等待元素可点击的条件
+##submit_box.click()
+#while True:
+    #time.sleep(1)
+#
